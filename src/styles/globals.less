@@ -1,0 +1,133 @@
+@import "variables.less";
+@import "mixins.less";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: @font-body;
+  font-size: 16px;
+  line-height: 1.6;
+  color: @color-text;
+  background-color: @color-bg;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  font-family: @font-display;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  .focus-ring();
+}
+
+.container {
+  .container-width();
+}
+
+.section-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-family: @font-body;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: @color-accent;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform @transition, background-color @transition, color @transition,
+    border-color @transition;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.btn--primary {
+  background-color: @color-primary;
+  color: #fff;
+
+  &:hover {
+    background-color: @color-primary-dark;
+  }
+}
+
+.btn--ghost {
+  border-color: @color-border;
+  color: @color-text;
+
+  &:hover {
+    border-color: @color-accent;
+    color: @color-accent;
+  }
+}
+
+.btn--whatsapp {
+  background-color: #25d366;
+  color: #06281a;
+
+  &:hover {
+    background-color: #1eb95a;
+  }
+}
