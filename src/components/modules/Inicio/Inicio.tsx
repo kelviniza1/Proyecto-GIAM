@@ -17,6 +17,8 @@ import { businessInfo } from "../../../data/businessInfo";
 
 const enlaces = [
   { to: "/", label: "Inicio" },
+  { to: "/programas", label: "Nuestros Programas" },
+  { to: "/blog", label: "Blog" },
   { to: "/menu", label: "Menú" },
   { to: "/informacion", label: "Información" },
   { to: "/contacto", label: "Contacto" },
