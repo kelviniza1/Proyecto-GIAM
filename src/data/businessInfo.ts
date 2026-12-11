@@ -12,3 +12,8 @@ export const businessInfo = {
 };
 
 export type BusinessInfo = typeof businessInfo;
+
+// wa.me solo acepta dígitos: se quitan "+", espacios y guiones del número.
+export const whatsappUrl = `https://wa.me/${businessInfo.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
+  businessInfo.whatsappMensaje,
+)}`;
