@@ -1,52 +1,26 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import {
   RiArrowRightLine,
-  RiCalendarCheckLine,
-  RiCloseLine,
-  RiInformationLine,
-  RiInstagramLine,
+  RiHeartLine,
   RiMapPinLine,
-  RiMenuLine,
-  RiRestaurantLine,
   RiTimeLine,
   RiWhatsappLine,
 } from "react-icons/ri";
 import Galeria, { type GaleriaImage } from "./Galeria";
 import { businessInfo } from "../../../data/businessInfo";
 
-const enlaces = [
-  { to: "/", label: "Inicio" },
-  { to: "/menu", label: "Menú" },
-  { to: "/informacion", label: "Información" },
-  { to: "/contacto", label: "Contacto" },
-  { to: "/reservaciones", label: "Reservaciones" },
-];
-
 const accesos = [
   {
-    to: "/menu",
-    titulo: "Menú",
-    descripcion: "Papas, alitas, boneless, tacos mexicanos, sándwiches y bebidas.",
-    icon: <RiRestaurantLine size={26} />,
+    to: "/donaciones",
+    titulo: "Donaciones",
+    descripcion: "Conoce cómo apoyar el crecimiento de GIAM con una aportación voluntaria.",
+    icon: <RiHeartLine size={26} />,
   },
   {
-    to: "/informacion",
-    titulo: "Información",
-    descripcion: "Conoce la historia de GIAM, los horarios y cómo llegar.",
-    icon: <RiInformationLine size={26} />,
-  },
-  {
-    to: "/contacto",
-    titulo: "Contacto",
-    descripcion: "Escríbenos por WhatsApp o síguenos en Instagram.",
-    icon: <RiWhatsappLine size={26} />,
-  },
-  {
-    to: "/reservaciones",
-    titulo: "Reservaciones",
-    descripcion: "Reserva tu mesa y asegura tu lugar para compartir.",
-    icon: <RiCalendarCheckLine size={26} />,
+    to: "/formulario-donacion",
+    titulo: "Formulario de donación",
+    descripcion: "Indica tu aporte y coordina el método de pago directamente con GIAM.",
+    icon: <RiHeartLine size={26} />,
   },
 ];
 
@@ -60,59 +34,9 @@ const galeriaImages: GaleriaImage[] = Array.from({ length: 12 }, (_, index) => {
   };
 });
 
-const whatsappUrl = `https://wa.me/${businessInfo.whatsapp}?text=${encodeURIComponent(
-  businessInfo.whatsappMensaje,
-)}`;
-
 const Inicio = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <div className="inicio">
-      <header className="site-header">
-        <div className="container site-header__inner">
-          <Link to="/" className="brand" aria-label="GIAM Bar y Restaurante, ir al inicio">
-            <span className="brand__mark">GIAM</span>
-            <span className="brand__sub">Bar &amp; Restaurante</span>
-          </Link>
-
-          <button
-            type="button"
-            className="nav-toggle"
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={menuOpen}
-            aria-controls="site-nav"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <RiCloseLine size={24} aria-hidden /> : <RiMenuLine size={24} aria-hidden />}
-          </button>
-
-          <nav
-            id="site-nav"
-            className={`site-nav${menuOpen ? " is-open" : ""}`}
-            aria-label="Navegación principal"
-          >
-            <ul>
-              {enlaces.map((enlace) => (
-                <li key={enlace.to}>
-                  <Link to={enlace.to} onClick={() => setMenuOpen(false)}>
-                    {enlace.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <a
-              className="btn btn--whatsapp"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <RiWhatsappLine size={18} aria-hidden /> WhatsApp
-            </a>
-          </nav>
-        </div>
-      </header>
-
       <main>
         <section className="hero">
           <img
@@ -128,11 +52,11 @@ const Inicio = () => {
             </h1>
             <p className="hero__text">{businessInfo.descripcion}</p>
             <div className="hero__actions">
-              <Link className="btn btn--primary" to="/menu">
-                Ver el menú
+              <Link className="btn btn--primary" to="/donaciones">
+                Conoce las donaciones
               </Link>
-              <Link className="btn btn--ghost" to="/reservaciones">
-                Reservar mesa
+              <Link className="btn btn--ghost" to="/formulario-donacion">
+                Aportar a GIAM
               </Link>
             </div>
           </div>
@@ -186,11 +110,10 @@ const Inicio = () => {
 
         <section className="container sectores" aria-labelledby="sectores-title">
           <div className="sectores__head">
-            <p className="section-eyebrow">Explora el portal</p>
-            <h2 id="sectores-title">Todo lo que GIAM tiene para ti</h2>
+            <p className="section-eyebrow">Apoya a GIAM</p>
+            <h2 id="sectores-title">Tu apoyo nos ayuda a crecer</h2>
             <p>
-              Navega por las secciones del portal para conocer el menú, la información del local,
-              los medios de contacto y el sistema de reservaciones.
+              Conoce la iniciativa y, si deseas colaborar, coordina tu aportación con nuestro equipo.
             </p>
           </div>
 
@@ -223,37 +146,6 @@ const Inicio = () => {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="container site-footer__inner">
-          <div>
-            <p className="site-footer__brand">GIAM</p>
-            <p className="site-footer__text">{businessInfo.direccion}</p>
-          </div>
-
-          <div className="site-footer__social">
-            <a
-              className="social-link"
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Escríbenos por WhatsApp"
-            >
-              <RiWhatsappLine size={22} aria-hidden />
-            </a>
-            <a
-              className="social-link"
-              href={businessInfo.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Instagram de GIAM ${businessInfo.instagramHandle}`}
-            >
-              <RiInstagramLine size={22} aria-hidden />
-            </a>
-          </div>
-
-          <p className="site-footer__copy">© 2026 GIAM Bar y Restaurante · Proyecto PW2 – Grupo H</p>
-        </div>
-      </footer>
     </div>
   );
 };
