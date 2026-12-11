@@ -1,10 +1,12 @@
 import { Navigate, Route, Routes } from "react-router";
 import Inicio from "./components/modules/Inicio/Inicio";
+import Eventos from "./components/modules/Eventos/Eventos";
 
 const App = () => {
   return (
     <Routes>
       <Route path="/" element={<Inicio />} />
+      <Route path="/eventos" element={<Eventos />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
