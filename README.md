@@ -2,10 +2,10 @@
 
 Portal web para GIAM Bar y Restaurante, desarrollado con React, TypeScript, Vite y estilos LESS.
 
-## Pantallas de donación
+## Menú y reservaciones
 
-- **Donaciones:** explica las aportaciones voluntarias para apoyar a GIAM.
-- **Formulario de donación:** valida los datos de contacto, el monto en lempiras y el método preferido; prepara una solicitud para confirmar por WhatsApp. El sitio no procesa pagos en línea.
+- **Menú ilustrativo:** presenta categorías y productos conocidos de GIAM con fotografías del restaurante. No muestra precios; consulta disponibilidad y precios directamente con el local.
+- **Reservaciones:** solicita los datos de contacto, fecha, hora y cantidad de personas, y prepara un mensaje para coordinar por WhatsApp. La reserva queda pendiente hasta que GIAM confirme disponibilidad.
 
 ## Desarrollo local
 
