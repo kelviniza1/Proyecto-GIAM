@@ -16,6 +16,7 @@ const enlaces = [
   { to: "/preguntas-frecuentes", label: "FAQ" },
   { to: "/contacto", label: "Contacto" },
   { to: "/reservaciones", label: "Reservaciones" },
+  { to: "/eventos", label: "Eventos" },
 ];
 
 const whatsappUrl = `https://wa.me/${businessInfo.whatsapp}?text=${encodeURIComponent(
