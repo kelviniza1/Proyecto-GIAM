@@ -1,0 +1,283 @@
+
+@import "../variables.less";
+@import "../mixins.less";
+
+// ---------------------------------------------------------------
+// Página de preguntas frecuentes
+// ---------------------------------------------------------------
+
+.preguntas-frecuentes {
+  min-height: 100vh;
+  background-color: @color-bg;
+  color: @color-text;
+}
+
+// ---------------------------------------------------------------
+// Encabezado principal
+// ---------------------------------------------------------------
+
+.faq-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 350px;
+  padding: 85px 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 13, 11, 0.98),
+      rgba(15, 13, 11, 0.82)
+    ),
+    url("/images/galeria/giam-02.jpg") center/cover no-repeat;
+
+  &__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  h1 {
+    margin: 20px 0;
+    font-family: @font-display;
+    font-size: clamp(2.7rem, 6vw, 4.3rem);
+    line-height: 1.1;
+
+    span {
+      color: @color-primary;
+    }
+  }
+
+  p {
+    max-width: 620px;
+    color: @color-muted;
+    font-size: 1.08rem;
+    line-height: 1.8;
+  }
+}
+
+// ---------------------------------------------------------------
+// Contenido de preguntas
+// ---------------------------------------------------------------
+
+.faq-contenido {
+  max-width: 950px;
+  padding-top: 90px;
+  padding-bottom: 100px;
+
+  &__heading {
+    margin-bottom: 40px;
+    text-align: center;
+
+    h2 {
+      margin: 17px 0;
+      font-family: @font-display;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    p {
+      color: @color-muted;
+      line-height: 1.7;
+    }
+  }
+}
+
+// ---------------------------------------------------------------
+// Lista de preguntas
+// ---------------------------------------------------------------
+
+.faq-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.faq-item {
+  overflow: hidden;
+  background-color: @color-surface;
+  border: 1px solid @color-border;
+  border-radius: @radius-md;
+  transition:
+    border-color @transition,
+    background-color @transition;
+
+  &:hover,
+  &.is-open {
+    border-color: @color-primary;
+  }
+
+  &.is-open {
+    background-color: @color-surface-2;
+  }
+
+  &__pregunta {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 26px;
+    border: none;
+    background: transparent;
+    color: @color-text;
+    font-family: @font-body;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color @transition;
+
+    &:hover {
+      color: @color-primary;
+    }
+
+    &:focus-visible {
+      outline: 3px solid @color-accent;
+      outline-offset: -4px;
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: @color-primary;
+    }
+  }
+
+  &__respuesta {
+    padding: 0 26px 24px;
+    animation: faq-aparecer 0.25s ease;
+
+    p {
+      padding-top: 18px;
+      border-top: 1px solid @color-border;
+      color: @color-muted;
+      line-height: 1.9;
+    }
+  }
+}
+
+@keyframes faq-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ---------------------------------------------------------------
+// Sección de contacto
+// ---------------------------------------------------------------
+
+.faq-contacto {
+  padding: 75px 0;
+  background-color: @color-bg-soft;
+  border-top: 1px solid @color-border;
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  h2 {
+    margin: 16px 0;
+    font-family: @font-display;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+  }
+
+  p {
+    max-width: 570px;
+    color: @color-muted;
+    line-height: 1.8;
+  }
+
+  &__acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+    min-width: 230px;
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+    }
+  }
+}
+
+// ---------------------------------------------------------------
+// Adaptación a tablets
+// ---------------------------------------------------------------
+
+@media (max-width: @bp-tablet) {
+  .faq-contacto {
+    &__content {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &__acciones {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+}
+
+// ---------------------------------------------------------------
+// Adaptación a móviles
+// ---------------------------------------------------------------
+
+@media (max-width: @bp-mobile) {
+  .faq-hero {
+    min-height: 300px;
+    padding: 65px 0;
+  }
+
+  .faq-contenido {
+    padding-top: 65px;
+    padding-bottom: 70px;
+
+    &__heading {
+      margin-bottom: 30px;
+    }
+  }
+
+  .faq-item {
+    &__pregunta {
+      padding: 20px 17px;
+      font-size: 0.96rem;
+    }
+
+    &__respuesta {
+      padding: 0 17px 20px;
+    }
+  }
+
+  .faq-contacto {
+    padding: 60px 0;
+
+    &__content {
+      gap: 30px;
+    }
+
+    &__acciones {
+      width: 100%;
+      flex-direction: column;
+
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+}

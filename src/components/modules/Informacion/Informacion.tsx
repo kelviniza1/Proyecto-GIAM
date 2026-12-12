@@ -9,12 +9,15 @@ import {
 } from "react-icons/ri";
 
 import { businessInfo } from "../../../data/businessInfo";
+import Header from "../../layout/Header";
 
 const baseUrl = import.meta.env.BASE_URL;
 
 const Informacion = () => {
   return (
-    <main className="informacion">
+    <>
+      <Header />
+      <main className="informacion">
 
       {/* Presentación */}
       <section className="informacion-hero">
@@ -200,6 +203,7 @@ const Informacion = () => {
       </section>
 
     </main>
+    </>
   );
 };
 
