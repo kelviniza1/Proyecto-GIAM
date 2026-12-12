@@ -13,6 +13,8 @@ const enlaces = [
   { to: "/", label: "Inicio" },
   { to: "/menu", label: "Menú" },
   { to: "/informacion", label: "Información" },
+  { to: "/programas", label: "Nuestros Programas" },
+  { to: "/blog", label: "Blog" },
   { to: "/preguntas-frecuentes", label: "FAQ" },
   { to: "/contacto", label: "Contacto" },
   { to: "/reservaciones", label: "Reservaciones" },
