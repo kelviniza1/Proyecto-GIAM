@@ -1,0 +1,234 @@
+@import "../variables.less";
+@import "../mixins.less";
+
+.menu-page {
+  min-height: 100vh;
+  background: @color-bg;
+}
+
+.menu-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.menu-hero__copy {
+  max-width: 600px;
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.7rem, 6vw, 4.8rem);
+    line-height: 1.05;
+  }
+
+  > p:not(.section-eyebrow) {
+    max-width: 54ch;
+    margin-bottom: 1.5rem;
+    color: @color-muted;
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    gap: 0.5rem;
+  }
+}
+
+.menu-hero__figure {
+  position: relative;
+  min-height: 360px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid @color-border;
+  border-radius: @radius-lg;
+  box-shadow: @shadow-md;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 2rem 1.25rem 1.1rem;
+    color: @color-text;
+    background: linear-gradient(transparent, rgba(15, 13, 11, 0.92));
+    font-size: 0.95rem;
+  }
+}
+
+.menu-section {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  border-top: 1px solid @color-border;
+}
+
+.menu-section__heading {
+  max-width: 680px;
+  margin-bottom: 2rem;
+
+  h2 {
+    margin-bottom: 0.65rem;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  > p:last-child {
+    color: @color-muted;
+  }
+}
+
+.menu-categories {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.menu-category {
+  .card-base();
+  padding: 1.4rem;
+  transition: transform @transition, border-color @transition;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: fade(@color-accent, 55%);
+  }
+
+  h3 {
+    margin: 1rem 0 0.5rem;
+    font-family: @font-display;
+    font-size: 1.35rem;
+  }
+
+  > p {
+    min-height: 3.2em;
+    color: @color-muted;
+    font-size: 0.94rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    margin: 1.1rem 0 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 0.4rem 0.7rem;
+    color: @color-text;
+    background: @color-primary-soft;
+    border-radius: 999px;
+    font-size: 0.86rem;
+  }
+}
+
+.menu-category__icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  color: @color-accent;
+  background: @color-primary-soft;
+  border-radius: 14px;
+}
+
+.menu-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 4rem);
+  padding-block: clamp(2rem, 6vw, 4rem);
+  margin-bottom: 2rem;
+  background: @color-surface;
+  border: 1px solid @color-border;
+  border-radius: @radius-lg;
+
+  > img {
+    display: block;
+    width: 100%;
+    max-height: 440px;
+    object-fit: cover;
+    border-radius: @radius-md;
+  }
+
+  h2 {
+    margin: 0.8rem 0;
+    font-family: @font-display;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  p:not(.section-eyebrow) {
+    color: @color-muted;
+  }
+}
+
+.menu-feature__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  color: @color-accent;
+  font-weight: 700;
+}
+
+.menu-note {
+  padding: 1rem 1.2rem;
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+  color: @color-muted;
+  background: @color-surface;
+  border-left: 3px solid @color-primary;
+  border-radius: 0 @radius-sm @radius-sm 0;
+
+  p {
+    margin: 0;
+  }
+}
+
+.reservaciones__nota {
+  padding: 1rem;
+  margin-top: 1rem;
+  color: @color-muted;
+  background: @color-surface;
+  border-left: 3px solid @color-accent;
+  border-radius: 0 @radius-sm @radius-sm 0;
+}
+
+@media (max-width: @bp-desktop) {
+  .menu-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: @bp-tablet) {
+  .menu-hero,
+  .menu-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-hero__figure,
+  .menu-hero__figure img {
+    min-height: 300px;
+  }
+
+  .menu-feature {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: @bp-mobile) {
+  .menu-categories {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-category > p {
+    min-height: 0;
+  }
+}

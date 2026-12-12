@@ -3,8 +3,9 @@ import Header from "../../layout/Header";
 import {
   RiArrowRightLine,
   RiInstagramLine,
-  RiHeartLine,
+  RiCalendarCheckLine,
   RiMapPinLine,
+  RiRestaurantLine,
   RiTimeLine,
   RiWhatsappLine,
 } from "react-icons/ri";
@@ -13,16 +14,16 @@ import { businessInfo } from "../../../data/businessInfo";
 
 const accesos = [
   {
-    to: "/donaciones",
-    titulo: "Donaciones",
-    descripcion: "Conoce cómo apoyar el crecimiento de GIAM con una aportación voluntaria.",
-    icon: <RiHeartLine size={26} />,
+    to: "/menu",
+    titulo: "Menú ilustrativo",
+    descripcion: "Descubre algunas de las opciones de nuestra cocina y bar.",
+    icon: <RiRestaurantLine size={26} />,
   },
   {
-    to: "/formulario-donacion",
-    titulo: "Formulario de donación",
-    descripcion: "Indica tu aporte y coordina el método de pago directamente con GIAM.",
-    icon: <RiHeartLine size={26} />,
+    to: "/reservaciones",
+    titulo: "Reservaciones",
+    descripcion: "Solicita una mesa y confirma la disponibilidad con nuestro equipo.",
+    icon: <RiCalendarCheckLine size={26} />,
   },
 ];
 
@@ -59,11 +60,11 @@ const Inicio = () => {
             </h1>
             <p className="hero__text">{businessInfo.descripcion}</p>
             <div className="hero__actions">
-              <Link className="btn btn--primary" to="/donaciones">
-                Conoce las donaciones
+              <Link className="btn btn--primary" to="/menu">
+                Ver menú ilustrativo
               </Link>
-              <Link className="btn btn--ghost" to="/formulario-donacion">
-                Aportar a GIAM
+              <Link className="btn btn--ghost" to="/reservaciones">
+                Reservar una mesa
               </Link>
             </div>
           </div>
@@ -117,10 +118,10 @@ const Inicio = () => {
 
         <section className="container sectores" aria-labelledby="sectores-title">
           <div className="sectores__head">
-            <p className="section-eyebrow">Apoya a GIAM</p>
-            <h2 id="sectores-title">Tu apoyo nos ayuda a crecer</h2>
+            <p className="section-eyebrow">Ven a compartir</p>
+            <h2 id="sectores-title">Explora GIAM y planea tu visita</h2>
             <p>
-              Conoce la iniciativa y, si deseas colaborar, coordina tu aportación con nuestro equipo.
+              Consulta el menú ilustrativo y envía una solicitud de reservación para coordinar los detalles con nuestro equipo.
             </p>
           </div>
 
