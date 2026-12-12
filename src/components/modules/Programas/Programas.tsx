@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { RiArrowRightLine, RiCalendarEventLine, RiRestaurant2Line, RiMusic2Line, RiGroupLine } from "react-icons/ri";
-import SiteLayout from "../../layout/SiteLayout";
+import Header from "../../layout/Header";
 
 const baseUrl = import.meta.env.BASE_URL;
 const programas = [
@@ -10,12 +10,14 @@ const programas = [
 ];
 
 export default function Programas() {
-  return <SiteLayout>
-    <section className="inner-hero">
-      <img src={`${baseUrl}images/galeria/giam-03.jpg`} alt="Experiencia gastronómica de GIAM" />
-      <div className="inner-hero__shade" />
-      <div className="container inner-hero__content">
-        <p className="section-eyebrow">Descubre lo que tenemos para ti</p>
+  return (
+    <>
+      <Header />
+      <section className="inner-hero">
+        <img src={`${baseUrl}images/galeria/giam-03.jpg`} alt="Experiencia gastronómica de GIAM" />
+        <div className="inner-hero__shade" />
+        <div className="container inner-hero__content">
+          <p className="section-eyebrow">Descubre lo que tenemos para ti</p>
         <h1>Nuestros <span>Programas</span></h1>
         <p>Propuestas pensadas para disfrutar de la buena comida, compartir y vivir grandes momentos en GIAM.</p>
       </div>
@@ -42,5 +44,6 @@ export default function Programas() {
         <Link className="btn btn--primary" to="/reservaciones"><RiCalendarEventLine /> Planifica tu visita</Link>
       </div>
     </section>
-  </SiteLayout>;
+      </>
+  );
 }
