@@ -12,12 +12,14 @@ import { businessInfo } from "../../data/businessInfo";
 const enlaces = [
   { to: "/", label: "Inicio" },
   { to: "/menu", label: "Menú" },
+  { to: "/eventos", label: "Eventos" },
   { to: "/informacion", label: "Información" },
   { to: "/programas", label: "Nuestros Programas" },
   { to: "/blog", label: "Blog" },
   { to: "/preguntas-frecuentes", label: "FAQ" },
   { to: "/contacto", label: "Contacto" },
   { to: "/reservaciones", label: "Reservaciones" },
+  { to: "/eventos", label: "Eventos" },
 ];
 
 const whatsappUrl = `https://wa.me/${businessInfo.whatsapp}?text=${encodeURIComponent(
