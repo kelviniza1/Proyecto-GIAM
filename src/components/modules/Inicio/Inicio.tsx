@@ -13,6 +13,15 @@ import {
 import Galeria, { type GaleriaImage } from "./Galeria";
 import { businessInfo } from "../../../data/businessInfo";
 
+const enlaces = [
+  { to: "/", label: "Inicio" },
+  { to: "/menu", label: "Menú" },
+  { to: "/eventos", label: "Eventos" },
+  { to: "/informacion", label: "Información" },
+  { to: "/contacto", label: "Contacto" },
+  { to: "/reservaciones", label: "Reservaciones" },
+];
+
 const accesos = [
   {
     to: "/menu",

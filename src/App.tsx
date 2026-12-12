@@ -1,8 +1,8 @@
-
 import { Navigate, Route, Routes } from "react-router";
 import Inicio from "./components/modules/Inicio/Inicio";
 import Informacion from "./components/modules/Informacion/Informacion";
 import PreguntasFrecuentes from "./components/modules/PreguntasFrecuentes/PreguntasFrecuentes";
+import Eventos from "./components/modules/Eventos/Eventos";
 
 const App = () => {
   return (
@@ -10,10 +10,10 @@ const App = () => {
       <Route path="/" element={<Inicio />} />
       <Route path="/informacion" element={<Informacion />} />
       <Route path="/preguntas-frecuentes" element={<PreguntasFrecuentes />} />
+      <Route path="/eventos" element={<Eventos />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 };
 
 export default App;
-
