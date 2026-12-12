@@ -6,6 +6,9 @@ import PreguntasFrecuentes from "./components/modules/PreguntasFrecuentes/Pregun
 import Programas from "./components/modules/Programas/Programas";
 import Blog from "./components/modules/Blog/Blog";
 import Eventos from "./components/modules/Eventos/Eventos";
+import SiteLayout from "./components/layout/SiteLayout";
+import Donaciones from "./components/modules/Donaciones/Donaciones";
+import FormularioDonacion from "./components/modules/Donaciones/FormularioDonacion";
 
 const App = () => {
   return (
@@ -17,6 +20,10 @@ const App = () => {
       <Route path="/programas" element={<Programas />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/contacto" element={<Contacto />} />
+      <Route element={<SiteLayout />}>
+        <Route path="/donaciones" element={<Donaciones />} />
+        <Route path="/formulario-donacion" element={<FormularioDonacion />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

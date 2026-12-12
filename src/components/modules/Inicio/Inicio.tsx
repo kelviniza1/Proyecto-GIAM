@@ -2,11 +2,9 @@ import { Link } from "react-router";
 import Header from "../../layout/Header";
 import {
   RiArrowRightLine,
-  RiCalendarCheckLine,
-  RiInformationLine,
   RiInstagramLine,
+  RiHeartLine,
   RiMapPinLine,
-  RiRestaurantLine,
   RiTimeLine,
   RiWhatsappLine,
 } from "react-icons/ri";
@@ -15,28 +13,16 @@ import { businessInfo } from "../../../data/businessInfo";
 
 const accesos = [
   {
-    to: "/menu",
-    titulo: "Menú",
-    descripcion: "Papas, alitas, boneless, tacos mexicanos, sándwiches y bebidas.",
-    icon: <RiRestaurantLine size={26} />,
+    to: "/donaciones",
+    titulo: "Donaciones",
+    descripcion: "Conoce cómo apoyar el crecimiento de GIAM con una aportación voluntaria.",
+    icon: <RiHeartLine size={26} />,
   },
   {
-    to: "/informacion",
-    titulo: "Información",
-    descripcion: "Conoce la historia de GIAM, los horarios y cómo llegar.",
-    icon: <RiInformationLine size={26} />,
-  },
-  {
-    to: "/contacto",
-    titulo: "Contacto",
-    descripcion: "Escríbenos por WhatsApp o síguenos en Instagram.",
-    icon: <RiWhatsappLine size={26} />,
-  },
-  {
-    to: "/reservaciones",
-    titulo: "Reservaciones",
-    descripcion: "Reserva tu mesa y asegura tu lugar para compartir.",
-    icon: <RiCalendarCheckLine size={26} />,
+    to: "/formulario-donacion",
+    titulo: "Formulario de donación",
+    descripcion: "Indica tu aporte y coordina el método de pago directamente con GIAM.",
+    icon: <RiHeartLine size={26} />,
   },
 ];
 
@@ -73,11 +59,11 @@ const Inicio = () => {
             </h1>
             <p className="hero__text">{businessInfo.descripcion}</p>
             <div className="hero__actions">
-              <Link className="btn btn--primary" to="/menu">
-                Ver el menú
+              <Link className="btn btn--primary" to="/donaciones">
+                Conoce las donaciones
               </Link>
-              <Link className="btn btn--ghost" to="/reservaciones">
-                Reservar mesa
+              <Link className="btn btn--ghost" to="/formulario-donacion">
+                Aportar a GIAM
               </Link>
             </div>
           </div>
@@ -131,11 +117,10 @@ const Inicio = () => {
 
         <section className="container sectores" aria-labelledby="sectores-title">
           <div className="sectores__head">
-            <p className="section-eyebrow">Explora el portal</p>
-            <h2 id="sectores-title">Todo lo que GIAM tiene para ti</h2>
+            <p className="section-eyebrow">Apoya a GIAM</p>
+            <h2 id="sectores-title">Tu apoyo nos ayuda a crecer</h2>
             <p>
-              Navega por las secciones del portal para conocer el menú, la información del local,
-              los medios de contacto y el sistema de reservaciones.
+              Conoce la iniciativa y, si deseas colaborar, coordina tu aportación con nuestro equipo.
             </p>
           </div>
 
