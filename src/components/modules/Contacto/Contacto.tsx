@@ -1,12 +1,12 @@
 import { RiInstagramLine, RiMapPinLine, RiTimeLine, RiWhatsappLine } from "react-icons/ri";
 import SiteFooter from "../../layout/SiteFooter";
-import SiteHeader from "../../layout/SiteHeader";
+import Header from "../../layout/Header";
 import FormularioContacto from "./FormularioContacto";
 import { businessInfo, whatsappUrl } from "../../../data/businessInfo";
 
 const Contacto = () => (
   <div className="contacto">
-    <SiteHeader />
+    <Header />
 
     <main>
       <section className="container contacto__intro" aria-labelledby="contacto-title">
