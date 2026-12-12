@@ -35,6 +35,7 @@ const enlaces = [
   { to: "/menu", label: "Menú" },
   { to: "/eventos", label: "Eventos" },
   { to: "/informacion", label: "Información" },
+  { to: "/preguntas-frecuentes", label: "FAQ" },
   { to: "/contacto", label: "Contacto" },
   { to: "/reservaciones", label: "Reservaciones" },
 ];
