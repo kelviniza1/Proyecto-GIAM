@@ -1,6 +1,7 @@
 export type GaleriaImage = {
   src: string;
   alt: string;
+  objectPosition?: string;
 };
 
 type GaleriaProps = {
@@ -9,7 +10,7 @@ type GaleriaProps = {
 
 const Galeria = ({ images }: GaleriaProps) => {
   return (
-    <ul className="galeria" aria-label="Galería de fotos de GIAM Bar y Restaurante">
+    <ul className="galeria" aria-label="Galer��a de fotos de GIAM Bar y Restaurante">
       {images.map((image, index) => (
         <li className="galeria__item" key={image.src}>
           <figure className="galeria__figure">
@@ -19,6 +20,7 @@ const Galeria = ({ images }: GaleriaProps) => {
               alt={image.alt}
               loading={index < 4 ? "eager" : "lazy"}
               decoding="async"
+              style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
             />
           </figure>
         </li>

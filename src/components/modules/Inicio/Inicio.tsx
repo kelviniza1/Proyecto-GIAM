@@ -52,11 +52,16 @@ const accesos = [
 
 const baseUrl = import.meta.env.BASE_URL;
 
-const galeriaImages: GaleriaImage[] = Array.from({ length: 12 }, (_, index) => {
+const galeriaImages: GaleriaImage[] = Array.from({ length: 8 }, (_, index) => {
   const numero = String(index + 1).padStart(2, "0");
+  const positions: Record<number, string> = {
+    6: "center 30%",
+    7: "center center",
+  };
   return {
     src: `${baseUrl}images/galeria/giam-${numero}.jpg`,
-    alt: `Imagen ${index + 1}: ambiente y gastronomía de GIAM Bar y Restaurante`,
+    alt: `Foto ${index + 1} de GIAM Bar y Restaurante`,
+    objectPosition: positions[index + 1],
   };
 });
 
